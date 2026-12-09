@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +17,13 @@ html.dark h1, html.dark h2, html.dark h3, html.dark p { color:white !important; 
 .card { transition: transform .2s; }
 .card:hover { transform: translateY(-4px); }
 .typing { border-right: 2px solid #7c3aed; padding-right: 2px; }
+/* CHATBOT */
+#chatBtn{position:fixed;bottom:20px;right:20px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;width:62px;height:62px;border-radius:50%;font-size:28px;border:0;cursor:pointer;z-index:999;box-shadow:0 8px 25px rgba(0,0,0,.3)}
+#chatBox{position:fixed;bottom:92px;right:20px;width:340px;max-width:90vw;background:#fff;border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:999;color:#111}
+#chatMsgs{height:320px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:9px 12px;border-radius:12px;max-width:85%;font-size:14px;line-height:1.4}
+.me{background:#7c3aed;color:#fff;align-self:flex-end}
+.bot{background:#f1f1f1;align-self:flex-start;color:#111}
 </style>
 </head>
 <body class="bg-[#f8f7ff] text-slate-900">
@@ -27,7 +35,7 @@ html.dark h1, html.dark h2, html.dark h3, html.dark p { color:white !important; 
     <div><p class="font-extrabold text-xl leading-none">CHANDPUR<span class="text-violet-600">.TECH</span></p><p class="text-[11px] tracking-widest text-slate-500">PUNJAB • INDIA</p></div>
   </div>
   <div class="hidden md:flex gap-7 font-semibold text-sm">
-    <a href="#team">Team</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="#team">Team</a><a href="#projects">Projects</a><a href="#tools">Tools</a><a href="#gram">Gram</a><a href="#business">Business</a><a href="#contact">Contact</a><a href="admin.html" class="text-violet-600">👑 Admin</a>
   </div>
   <div class="flex gap-2">
     <button onclick="toggleDark()" class="px-3 py-2 rounded-full bg-slate-900 text-white text-sm">🌙 / ☀️</button>
@@ -61,60 +69,74 @@ html.dark h1, html.dark h2, html.dark h3, html.dark p { color:white !important; 
   </div>
 </header>
 
-<!-- TEAM -->
+<!-- TOOLS - NAVA ADD KITTA -->
+<section id="tools" class="max-w-7xl mx-auto px-5 py-10">
+  <h2 class="text-3xl md:text-4xl font-extrabold text-center">Free <span class="gradient">Tools</span> For Chandpur</h2>
+  <p class="text-center text-slate-500 mt-2">EMI, Age, BMI - Sab Free, Instant</p>
+  <div class="grid md:grid-cols-3 gap-5 mt-8">
+    <div class="card bg-white rounded-3xl p-6 shadow-sm">
+      <h3 class="font-extrabold text-xl">💰 EMI Calculator</h3>
+      <label class="text-xs text-slate-500 block mt-3">Loan Amount ₹</label><input id="loan" type="number" value="100000" class="w-full border p-3 rounded-xl mt-1 outline-none">
+      <label class="text-xs text-slate-500 block mt-2">Interest % (saal)</label><input id="rate" type="number" value="10" class="w-full border p-3 rounded-xl mt-1 outline-none">
+      <label class="text-xs text-slate-500 block mt-2">Mahine</label><input id="months" type="number" value="12" class="w-full border p-3 rounded-xl mt-1 outline-none">
+      <button onclick="calcEMI()" class="w-full btn-grad text-white py-3 rounded-xl font-bold mt-4">EMI Kaddo</button>
+      <div id="emiResult" class="bg-violet-50 p-3 rounded-xl mt-3 text-center font-bold">EMI yahan aayegi</div>
+    </div>
+    <div class="card bg-white rounded-3xl p-6 shadow-sm">
+      <h3 class="font-extrabold text-xl">🎂 Age Calculator</h3>
+      <label class="text-xs text-slate-500 block mt-3">Date of Birth</label><input id="dob" type="date" class="w-full border p-3 rounded-xl mt-1 outline-none">
+      <label class="text-xs text-slate-500 block mt-2">Aaj di Date</label><input id="today" type="date" class="w-full border p-3 rounded-xl mt-1 outline-none">
+      <button onclick="calcAge()" class="w-full btn-grad text-white py-3 rounded-xl font-bold mt-4">Age Kaddo</button>
+      <div id="ageResult" class="bg-violet-50 p-3 rounded-xl mt-3 text-center font-bold">Age yahan aayegi</div>
+    </div>
+    <div class="card bg-white rounded-3xl p-6 shadow-sm">
+      <h3 class="font-extrabold text-xl">⚖️ BMI Calculator</h3>
+      <label class="text-xs text-slate-500 block mt-3">Weight (kg)</label><input id="weight" type="number" value="70" class="w-full border p-3 rounded-xl mt-1 outline-none">
+      <label class="text-xs text-slate-500 block mt-2">Height Feet</label><input id="heightFt" type="number" value="5" class="w-full border p-3 rounded-xl mt-1 outline-none">
+      <label class="text-xs text-slate-500 block mt-2">Height Inch</label><input id="heightIn" type="number" value="7" class="w-full border p-3 rounded-xl mt-1 outline-none">
+      <button onclick="calcBMI()" class="w-full btn-grad text-white py-3 rounded-xl font-bold mt-4">BMI Kaddo</button>
+      <div id="bmiResult" class="bg-violet-50 p-3 rounded-xl mt-3 text-center font-bold">BMI yahan aayega</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM - TERI PURANI -->
 <section id="team" class="max-w-7xl mx-auto px-5 py-12">
   <h2 class="text-3xl md:text-4xl font-extrabold text-center">Meet The <span class="gradient">Founders</span></h2>
   <p class="text-center text-slate-500 mt-2">Har ek di apni superpower hai</p>
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
-
     <div class="card bg-white rounded-3xl p-5 text-center shadow-sm">
       <img src="akash.jpg?v=2" class="w-28 h-28 rounded-full mx-auto object-cover ring-4 ring-violet-100">
       <h3 class="font-extrabold text-xl mt-3">Akash Bawa</h3><p class="text-violet-600 font-bold text-sm">Founder • Full Stack Dev</p>
       <p class="text-slate-500 text-sm mt-2">Web Apps, APIs & Cloud Deployment Expert. Handles ECS / ECR..</p>
       <div class="flex justify-center gap-2 mt-3"><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">React</span><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">AWS</span><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">Node</span></div>
-      <div class="flex gap-2 justify-center items-center mt-4">
-        <a href="tel:7710426610" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold">📞 Call</a>
-        <a href="https://wa.me/917710426610" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-xs font-bold">WhatsApp</a>
-      </div>
+      <div class="flex gap-2 justify-center items-center mt-4"><a href="tel:7710426610" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold">📞 Call</a><a href="https://wa.me/917710426610" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-xs font-bold">WhatsApp</a></div>
     </div>
-
     <div class="card bg-white rounded-3xl p-5 text-center shadow-sm">
       <img src="Harman.jpg?v=2" class="w-28 h-28 rounded-full mx-auto object-cover ring-4 ring-blue-100">
       <h3 class="font-extrabold text-xl mt-3">Harman Bawa</h3><p class="text-blue-600 font-bold text-sm">Co-Founder • UI/UX + Cloud</p>
       <p class="text-slate-500 text-sm mt-2">Design + DevOps. Its job is to make the site beautiful and fast.</p>
       <div class="flex justify-center gap-2 mt-3"><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">UI/UX</span><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">Docker</span><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">ECS</span></div>
-      <div class="flex gap-2 justify-center items-center mt-4">
-        <a href="tel:6280053147" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold">📞 Call</a>
-        <a href="https://wa.me/916280053147" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-xs font-bold">WhatsApp</a>
-      </div>
+      <div class="flex gap-2 justify-center items-center mt-4"><a href="tel:6280053147" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold">📞 Call</a><a href="https://wa.me/916280053147" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-xs font-bold">WhatsApp</a></div>
     </div>
-
     <div class="card bg-white rounded-3xl p-5 text-center shadow-sm">
       <img src="naman.jpg?v=2" class="w-28 h-28 rounded-full mx-auto object-cover ring-4 ring-cyan-100">
       <h3 class="font-extrabold text-xl mt-3">Naman Bawa</h3><p class="text-cyan-600 font-bold text-sm">Partner • Frontend Dev</p>
       <p class="text-slate-500 text-sm mt-2">Master of Animations, Mobile Responsive Design & Fast Loading..</p>
       <div class="flex justify-center gap-2 mt-3"><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">Next.js</span><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">Tailwind</span><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">JS</span></div>
-      <div class="flex gap-2 justify-center items-center mt-4">
-        <a href="tel:7973354602" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold">📞 Call</a>
-        <a href="https://wa.me/917973354602" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-xs font-bold">WhatsApp</a>
-      </div>
+      <div class="flex gap-2 justify-center items-center mt-4"><a href="tel:7973354602" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold">📞 Call</a><a href="https://wa.me/917973354602" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-xs font-bold">WhatsApp</a></div>
     </div>
-
     <div class="card bg-white rounded-3xl p-5 text-center shadow-sm">
       <img src="harsh.jpg?v=2" class="w-28 h-28 rounded-full mx-auto object-cover ring-4 ring-pink-100">
       <h3 class="font-extrabold text-xl mt-3">Harsh Bawa</h3><p class="text-pink-600 font-bold text-sm">Partner • Marketing + Content</p>
       <p class="text-slate-500 text-sm mt-2">Handles SEO, Instagram, Branding & Dealing with Clients.</p>
       <div class="flex justify-center gap-2 mt-3"><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">SEO</span><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">Marketing</span><span class="bg-slate-100 px-3 py-1 rounded-full text-xs">Content</span></div>
-      <div class="flex gap-2 justify-center items-center mt-4">
-        <a href="tel:7717343648" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold">📞 Call</a>
-        <a href="https://wa.me/917717343648" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-xs font-bold">WhatsApp</a>
-      </div>
+      <div class="flex gap-2 justify-center items-center mt-4"><a href="tel:7717343648" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold">📞 Call</a><a href="https://wa.me/917717343648" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-xs font-bold">WhatsApp</a></div>
     </div>
-
   </div>
 </section>
 
-<!-- PROJECTS -->
+<!-- PROJECTS - TERI PURANI -->
 <section id="projects" class="max-w-7xl mx-auto px-5 py-10">
   <h2 class="text-3xl font-extrabold text-center">Our <span class="gradient">Work</span></h2>
   <div class="flex justify-center gap-2 mt-6 flex-wrap">
@@ -126,6 +148,32 @@ html.dark h1, html.dark h2, html.dark h3, html.dark p { color:white !important; 
   <div id="grid" class="grid md:grid-cols-3 gap-5 mt-8"></div>
 </section>
 
+<!-- GRAM + BUSINESS - NAVA -->
+<section id="gram" class="max-w-7xl mx-auto px-5 py-10">
+  <h2 class="text-3xl font-extrabold text-center">Chandpur <span class="gradient">Gram 📸</span></h2>
+  <p class="text-center text-slate-500 mt-2">Apni photo pao, Like lao</p>
+  <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 shadow-sm mt-6">
+    <input id="gName" placeholder="Tuhada Naam" class="w-full border p-3 rounded-xl outline-none">
+    <input id="gPhoto" type="file" accept="image/*" class="w-full border p-3 rounded-xl mt-3">
+    <input id="gCaption" placeholder="Caption... Ex: Chandpur Chowk 🔥" class="w-full border p-3 rounded-xl mt-3 outline-none">
+    <button onclick="addPost()" class="w-full bg-pink-600 text-white py-3 rounded-xl font-bold mt-3">Post Karo 🚀</button>
+  </div>
+  <div id="feed" class="max-w-xl mx-auto mt-6 space-y-5"></div>
+</section>
+
+<section id="business" class="max-w-7xl mx-auto px-5 py-10">
+  <h2 class="text-3xl font-extrabold text-center">Chandpur de <span class="gradient">Business</span></h2>
+  <input id="searchBox" onkeyup="filterBiz()" placeholder="🔍 Labho... Doctor, Kirana, School..." class="w-full max-w-xl mx-auto block border p-3 rounded-xl mt-6 outline-none">
+  <div id="bizList" class="grid md:grid-cols-3 gap-5 mt-6">
+    <div class="biz-card card bg-white rounded-3xl p-5 shadow-sm"><span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded-full">KIRANA</span><h3 class="font-bold text-lg mt-2">Sharma Kirana Store</h3><p class="text-slate-500 text-sm">📍 Main Market, Chandpur<br>⏰ 8 AM - 10 PM</p><a href="tel:9876543210" class="block text-center bg-green-500 text-white py-2 rounded-xl mt-3 font-bold">📞 Call Karo</a></div>
+    <div class="biz-card card bg-white rounded-3xl p-5 shadow-sm"><span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">DOCTOR</span><h3 class="font-bold text-lg mt-2">Dr. Verma Clinic</h3><p class="text-slate-500 text-sm">📍 Near Bus Stand, Chandpur<br>⏰ 10 AM - 2 PM, 5 - 8 PM</p><a href="tel:9876543210" class="block text-center bg-green-500 text-white py-2 rounded-xl mt-3 font-bold">📞 Call Karo</a></div>
+    <div class="biz-card card bg-white rounded-3xl p-5 shadow-sm"><span class="bg-violet-100 text-violet-800 text-xs font-bold px-3 py-1 rounded-full">MOBILE</span><h3 class="font-bold text-lg mt-2">Gupta Mobile Point</h3><p class="text-slate-500 text-sm">📍 Main Road, Chandpur<br>Recharge, Repair</p><a href="tel:9876543210" class="block text-center bg-green-500 text-white py-2 rounded-xl mt-3 font-bold">📞 Call Karo</a></div>
+    <div class="biz-card card bg-white rounded-3xl p-5 shadow-sm"><span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-3 py-1 rounded-full">SCHOOL</span><h3 class="font-bold text-lg mt-2">Govt. Senior Sec. School</h3><p class="text-slate-500 text-sm">📍 Chandpur, Mohali</p><a href="tel:9876543210" class="block text-center bg-green-500 text-white py-2 rounded-xl mt-3 font-bold">📞 Call Karo</a></div>
+    <div class="biz-card card bg-white rounded-3xl p-5 shadow-sm"><span class="bg-pink-100 text-pink-800 text-xs font-bold px-3 py-1 rounded-full">SALON</span><h3 class="font-bold text-lg mt-2">Cutting Point Salon</h3><p class="text-slate-500 text-sm">📍 Main Market, Chandpur</p><a href="tel:9876543210" class="block text-center bg-green-500 text-white py-2 rounded-xl mt-3 font-bold">📞 Call Karo</a></div>
+    <div class="biz-card card bg-violet-600 rounded-3xl p-5 shadow-sm text-white"><h3 class="font-bold text-lg">+ Apni Dukaan Add Karo</h3><p class="text-violet-200 text-sm">Sirf ₹99 / Mahina - Top te dikhegi</p><a href="https://wa.me/917710426610?text=Hi, Meri dukaan add karni hai" target="_blank" class="block text-center bg-white text-violet-700 py-2 rounded-xl mt-3 font-bold">WhatsApp Karo</a></div>
+  </div>
+</section>
+
 <!-- SKILLS -->
 <section id="skills" class="max-w-7xl mx-auto px-5 py-10">
   <div class="bg-slate-900 text-white rounded-[2rem] p-8 grid md:grid-cols-2 gap-8">
@@ -133,7 +181,7 @@ html.dark h1, html.dark h2, html.dark h3, html.dark p { color:white !important; 
     <div class="space-y-4">
       <div><div class="flex justify-between text-sm font-bold"><span>Web Development</span><span>95%</span></div><div class="h-2 bg-white/20 rounded-full mt-1"><div class="h-2 bg-violet-500 rounded-full" style="width:95%"></div></div></div>
       <div><div class="flex justify-between text-sm font-bold"><span>UI / UX Design</span><span>90%</span></div><div class="h-2 bg-white/20 rounded-full mt-1"><div class="h-2 bg-blue-500 rounded-full" style="width:90%"></div></div></div>
-      <div><div class="flex justify-between text-sm font-bold"><span>【entity-AWS¦canonical_name=AWS】 Cloud / DevOps</span><span>88%</span></div><div class="h-2 bg-white/20 rounded-full mt-1"><div class="h-2 bg-cyan-400 rounded-full" style="width:88%"></div></div></div>
+      <div><div class="flex justify-between text-sm font-bold"><span>AWS Cloud / DevOps</span><span>88%</span></div><div class="h-2 bg-white/20 rounded-full mt-1"><div class="h-2 bg-cyan-400 rounded-full" style="width:88%"></div></div></div>
       <div><div class="flex justify-between text-sm font-bold"><span>SEO & Marketing</span><span>85%</span></div><div class="h-2 bg-white/20 rounded-full mt-1"><div class="h-2 bg-pink-500 rounded-full" style="width:85%"></div></div></div>
     </div>
   </div>
@@ -158,8 +206,16 @@ html.dark h1, html.dark h2, html.dark h3, html.dark p { color:white !important; 
       <button class="w-full bg-green-500 text-white py-3 rounded-xl font-bold">Send on WhatsApp →</button>
     </form>
   </div>
-  <p class="text-center text-slate-400 text-sm mt-10">© 2026 Chandpur.Tech — Akash Bawa • Harman Bawa • Naman Bawa • Harsh Bawa</p>
+  <p class="text-center text-slate-400 text-sm mt-10">© 2026 Chandpur.Tech — Akash Bawa • Harman Bawa • Naman Bawa • Harsh Bawa | <a href="admin.html" class="text-violet-500 font-bold">Admin Login</a></p>
 </section>
+
+<!-- CHATBOT -->
+<button id="chatBtn" onclick="toggleChat()">🤖</button>
+<div id="chatBox">
+  <div style="background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;padding:14px;font-weight:700">Chandpur AI 🤖 <span style="float:right;cursor:pointer" onclick="toggleChat()">✕</span><br><small style="font-weight:400">Team, Tools, Business bare kuch vi pucho</small></div>
+  <div id="chatMsgs"><div class="msg bot">Sat Sri Akal! 🙏 Main Chandpur AI haan. Pucho - Team kaun hai? EMI kivein? Website da ki price? Doctor kithe?</div></div>
+  <div style="display:flex;border-top:1px solid #eee"><input id="q" placeholder="Kuch pucho..." onkeypress="if(event.key==='Enter') askAI()" style="flex:1;border:0;padding:12px;outline:none"><button onclick="askAI()" style="background:#7c3aed;color:#fff;border:0;padding:0 16px;cursor:pointer">➤</button></div>
+</div>
 
 <script>
 const words=["Full Stack Developers","UI/UX Designers","Cloud Engineers","Your Digital Partners"];
@@ -170,7 +226,7 @@ if(localStorage.getItem("theme")==="dark"){ document.documentElement.classList.a
 const projects=[
 {cat:'web',t:'Business Website',d:'Local shop layi fast, SEO friendly website',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',tag:'Web'},
 {cat:'app',t:'Portfolio App',d:'Personal branding + projects showcase app',img:'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80',tag:'App'},
-{cat:'cloud',t:'【entity-AWS¦canonical_name=AWS】 Cloud Deploy',d:'ECS + ECR + ALB naal auto-scalable deployment',img:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80',tag:'Cloud'},
+{cat:'cloud',t:'AWS Cloud Deploy',d:'ECS + ECR + ALB naal auto-scalable deployment',img:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80',tag:'Cloud'},
 {cat:'web',t:'E-Commerce Store',d:'Online store with payment + WhatsApp order',img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80',tag:'Web'},
 {cat:'app',t:'School / Coaching App',d:'Attendance, fees, notes sab ek app ch',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80',tag:'App'},
 {cat:'cloud',t:'Chandpur.Tech Live',d:'Live on AWS — chandpur.tech',img:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80',tag:'Cloud'},
@@ -178,6 +234,36 @@ const projects=[
 function render(list){document.getElementById("grid").innerHTML=list.map(p=>`<div class="card bg-white rounded-3xl overflow-hidden shadow-sm"><img src="${p.img}" class="h-48 w-full object-cover"><div class="p-5"><span class="bg-violet-100 text-violet-700 text-xs font-bold px-3 py-1 rounded-full">${p.tag}</span><h3 class="font-bold text-lg mt-2">${p.t}</h3><p class="text-slate-500 text-sm mt-1">${p.d}</p></div></div>`).join("")}render(projects);
 function filterP(cat,btn){document.querySelectorAll(".fbtn").forEach(b=>{b.className="fbtn bg-white px-5 py-2 rounded-full text-sm font-bold shadow"});btn.className="fbtn bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-bold";render(cat=='all'?projects:projects.filter(p=>p.cat==cat))}
 function sendWA(e){e.preventDefault();let n=document.getElementById("name").value;let ph=document.getElementById("phone").value;let s=document.getElementById("service").value;let m=document.getElementById("msg").value;let text=`Hello Chandpur.Tech!%0AName: ${n}%0APhone: ${ph}%0AService: ${s}%0AMessage: ${m}`;window.open(`https://wa.me/917710426610?text=${text}`,"_blank")}
+// --- NAVA: TOOLS ---
+function calcEMI(){let P=parseFloat(document.getElementById('loan').value);let r=parseFloat(document.getElementById('rate').value)/1200;let n=parseFloat(document.getElementById('months').value);let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);let total=emi*n;document.getElementById('emiResult').innerHTML="EMI: ₹"+Math.round(emi).toLocaleString('en-IN')+" | Total: ₹"+Math.round(total).toLocaleString('en-IN');}
+function calcAge(){let dob=new Date(document.getElementById('dob').value);let today=new Date(document.getElementById('today').value);if(!dob||!today){alert('Date chuno!');return;}let age=today.getFullYear()-dob.getFullYear();let m=today.getMonth()-dob.getMonth();if(m<0||(m===0&&today.getDate()<dob.getDate()))age--;document.getElementById('ageResult').innerHTML="Tuhadi Age: "+age+" Saal 🎉";}
+document.getElementById('today').valueAsDate=new Date();
+function calcBMI(){let w=parseFloat(document.getElementById('weight').value);let ft=parseFloat(document.getElementById('heightFt').value);let inch=parseFloat(document.getElementById('heightIn').value);let m=(ft*12+inch)*0.0254;let bmi=w/(m*m);let cat=bmi<18.5?"Underweight 🍔":bmi<24.9?"Healthy ✅ Perfect":bmi<29.9?"Overweight 🚶":"Obese - Doctor nu milo";document.getElementById('bmiResult').innerHTML="BMI: "+bmi.toFixed(1)+" - "+cat;}
+function filterBiz(){let q=document.getElementById('searchBox').value.toLowerCase();document.querySelectorAll('.biz-card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';});}
+// --- NAVA: GRAM ---
+let posts=JSON.parse(localStorage.getItem('chandpur_posts')||'[]');
+function addPost(){let name=document.getElementById('gName').value||'Chandpur Wala';let caption=document.getElementById('gCaption').value||'Chandpur.tech ❤️';let file=document.getElementById('gPhoto').files[0];if(!file){alert('Pehla Photo chuno!');return;}let reader=new FileReader();reader.onload=function(e){posts.unshift({name:name,caption:caption,img:e.target.result,likes:0,liked:false,time:new Date().toLocaleString('en-IN')});localStorage.setItem('chandpur_posts',JSON.stringify(posts));renderGram();};reader.readAsDataURL(file);}
+function likePost(i){posts[i].liked=!posts[i].liked;posts[i].likes+=posts[i].liked?1:-1;localStorage.setItem('chandpur_posts',JSON.stringify(posts));renderGram();}
+function renderGram(){let feed=document.getElementById('feed');if(posts.length===0){feed.innerHTML='<div class="bg-white rounded-3xl p-6 text-center text-slate-500">Halle koi post nahi. Pehli post TU paa! 👆</div>';return;}feed.innerHTML=posts.map((p,i)=>`<div class="bg-white rounded-3xl overflow-hidden shadow-sm"><div class="flex justify-between p-4"><b>${p.name}</b><small class="text-slate-400">${p.time}</small></div><img src="${p.img}" class="w-full max-h-[480px] object-cover"><div class="p-4"><button onclick="likePost(${i})" class="text-2xl">${p.liked?'❤️':'🤍'} ${p.likes}</button><p class="mt-2"><b>${p.name}</b> ${p.caption}</p></div></div>`).join('');}
+renderGram();
+// --- NAVA: CHATBOT ---
+function toggleChat(){let b=document.getElementById('chatBox');b.style.display=b.style.display==='flex'?'none':'flex';}
+function askAI(){
+let qEl=document.getElementById('q');let q=qEl.value.toLowerCase();if(!q)return;
+let msgs=document.getElementById('chatMsgs');msgs.innerHTML+=`<div class="msg me">${qEl.value}</div>`;
+let ans="Samajh nahi aaya bai, pucho - Team, Website Price, EMI, Doctor, Dukaan, Contact";
+if(q.includes('team')||q.includes('kaun')||q.includes('founder')||q.includes('akash')||q.includes('harman')||q.includes('naman')||q.includes('harsh')) ans="Team: Akash (Founder, Full Stack), Harman (UI/UX + Cloud), Naman (Frontend), Harsh (Marketing + SEO). 4 Brothers, Chandpur, Mohali.";
+else if(q.includes('price')||q.includes('cost')||q.includes('website')||q.includes('banani')||q.includes('kitne')) ans="Website Price: Business Website ₹4999 ton shuru. Portfolio / Store layi WhatsApp karo - 7710426610. Form bharo, seedha WhatsApp te aayega.";
+else if(q.includes('emi')||q.includes('loan')) ans="EMI: Upar Tools ch EMI Calculator hai. Ex: 1 Lakh, 10%, 12 mahine = ₹8792 / mahina.";
+else if(q.includes('age')) ans="Age: Tools ch Age Calculator ch DOB pao, age nikal aayegi.";
+else if(q.includes('bmi')) ans="BMI: Tools ch Weight te Height pao. 18.5-24.9 Healthy hai.";
+else if(q.includes('doctor')||q.includes('clinic')) ans="Doctor: Dr. Verma Clinic, Near Bus Stand, Chandpur. Time: 10-2, 5-8 PM. Business list ch number hai.";
+else if(q.includes('kirana')||q.includes('dukaan')||q.includes('shop')||q.includes('store')||q.includes('business')) ans="Business List thalle hai! Sharma Kirana - Main Market. Search ch 'Kirana' likh ke labho. Apni dukaan add karni hai? Sirf ₹99 / Mahina.";
+else if(q.includes('contact')||q.includes('number')||q.includes('phone')||q.includes('whatsapp')) ans="Contact: Akash - 7710426610, Harman - 6280053147, Naman - 7973354602, Harsh - 7717343648. WhatsApp te form bharo.";
+else if(q.includes('hi')||q.includes('hello')||q.includes('sat')||q.includes('hey')) ans="Sat Sri Akal bai! 🙏 Ki chahida hai - Website banani hai, EMI kaddni hai, ya Doctor labhna hai?";
+else if(q.includes('chandpur')) ans="Chandpur.tech - Chandpur, Mohali da apna site. Team di website + Free Tools + Business List + Gram - sab ek jagah.";
+msgs.innerHTML+=`<div class="msg bot">${ans}</div>`;qEl.value='';msgs.scrollTop=9999;
+}
 </script>
 </body>
 </html>

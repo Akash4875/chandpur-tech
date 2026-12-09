@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin - Chandpur.Tech</title>
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-slate-900 text-white min-h-screen p-5">
+<div class="max-w-xl mx-auto">
+<h1 class="text-3xl font-extrabold">👑 Chandpur Admin</h1><p class="text-slate-400">Akash • Harman • Naman • Harsh - Sirf Team Layi</p>
+<div id="login" class="bg-white text-slate-900 rounded-3xl p-6 mt-6"><input id="pass" type="password" placeholder="Password pao" class="w-full border p-3 rounded-xl"><button onclick="login()" class="w-full bg-violet-600 text-white py-3 rounded-xl font-bold mt-3">Login</button><p class="text-xs text-slate-400 mt-2">Demo Password: <b>chandpur123</b></p></div>
+<div id="panel" style="display:none">
+<div class="grid grid-cols-3 gap-3 mt-6"><div class="bg-violet-600 p-4 rounded-2xl text-center"><h2 class="text-2xl font-extrabold">1240</h2><p class="text-xs">Visitors</p></div><div class="bg-blue-600 p-4 rounded-2xl text-center"><h2 class="text-2xl font-extrabold">6</h2><p class="text-xs">Business</p></div><div class="bg-green-600 p-4 rounded-2xl text-center"><h2 class="text-2xl font-extrabold">₹792</h2><p class="text-xs">Earning</p></div></div>
+<div class="bg-white text-slate-900 rounded-3xl p-5 mt-4"><b>➕ Nayi Dukaan Add Karo</b><input id="shopName" placeholder="Dukaan da Naam" class="w-full border p-3 rounded-xl mt-3"><input id="shopType" placeholder="Type - Kirana, Doctor..." class="w-full border p-3 rounded-xl mt-2"><button onclick="addShop()" class="w-full bg-violet-600 text-white py-3 rounded-xl font-bold mt-3">Add Karo</button><div id="shopList" class="mt-4"></div></div>
+<div class="bg-white text-slate-900 rounded-3xl p-5 mt-4"><b>📸 Gram Posts</b><button onclick="clearPosts()" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold mt-3">Saari Posts Delete Karo</button></div>
+<div class="bg-white text-slate-900 rounded-3xl p-5 mt-4"><b>⚙️ Site Control</b><button onclick="alert('Site Maintenance Mode ON')" class="w-full bg-red-500 text-white py-2 rounded-xl font-bold mt-3">Site Band Karo 🔴</button><button onclick="alert('Site ON')" class="w-full bg-green-500 text-white py-2 rounded-xl font-bold mt-2">Site Chalu Karo 🟢</button></div>
+<a href="index.html" class="block text-center text-violet-300 mt-6">← Wapas Site Te Jao</a>
+</div></div>
+<script>
+let shops=JSON.parse(localStorage.getItem('shops')||'["Sharma Kirana - Main Market","Dr Verma Clinic - Bus Stand","Gupta Mobile - Main Road"]');
+function login(){if(document.getElementById('pass').value==='chandpur123'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';render();}else alert('Galat Password!');}
+function render(){document.getElementById('shopList').innerHTML=shops.map((s,i)=>`<div class="flex justify-between py-2 border-b"><span>${s}</span><span class="text-red-500 cursor-pointer font-bold" onclick="delShop(${i})">Delete ✕</span></div>`).join('');}
+function addShop(){let n=document.getElementById('shopName').value;if(!n)return alert('Naam pao');shops.push(n+' - '+document.getElementById('shopType').value);localStorage.setItem('shops',JSON.stringify(shops));render();alert('Add ho gayi!');}
+function delShop(i){shops.splice(i,1);localStorage.setItem('shops',JSON.stringify(shops));render();}
+function clearPosts(){localStorage.removeItem('chandpur_posts');alert('Saari Posts Delete!');}
+</script></body></html>

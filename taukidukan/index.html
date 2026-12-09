@@ -1,0 +1,247 @@
+[12:39, 12/8/2026] Harsh: <!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tau Ki Dukan - Chandpur Punjab</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#0b0b2a;background-image:radial-gradient(white 1px, transparent 1px);background-size:30px 30px}
+.moon{position:fixed;top:70px;right:15px;font-size:50px;z-index:5;animation:glow 2s infinite}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.star{position:fixed;font-size:20px;z-index:5;animation:twinkle 1.5s infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.2}}
+.fireball{position:fixed;width:18px;height:18px;background:radial-gradient(circle,#ffcc00,#ff5722,#ff0000);border-radius:50%;z-index:6;pointer-events:none;animation:firefall 4s linear infinite;box-shadow:0 0 15px #ff9800}
+@keyframes firefall{0%{transform:translateY(-30px);opacity:1}100%{transform:translateY(110vh);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden}
+.piece{position:absolute;width:10px;height:16px;top:-20px;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+#entry{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#1a1a1a,#ff9800);display:flex;justify-content:center;align-items:center;text-align:center;color:white;animation:entryOut .6s 3s forwards}
+@keyframes entryOut{to{opacity:0;visibility:hidden}}
+.entryInner h1{font-size:38px;line-height:1.2}.entryInner h1 span{color:#ffcc00;font-size:52px}
+.bigSale{background:#ff0000;padding:10px 20px;border-radius:15px;font-weight:bold;font-size:20px;display:inline-block;animation:blink 1s infinite}
+@keyframes blink{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+header{background:#1a1a1a;color:white;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+header h1{font-size:20px} header h1 span{color:#ffcc00}
+.topBtns button{background:#ff9800;color:white;border:none;padding:7px 11px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px}
+.cartBtn{background:#25D366 !important;position:relative}.cartCount{background:#ff0000;color:white;font-size:11px;padding:1px 6px;border-radius:50%;position:absolute;top:-6px;right:-6px}
+marquee{background:#ff0000;color:white;padding:7px;font-weight:bold;font-size:14px;display:block}
+.saleStrip{background:#ffcc00;text-align:center;padding:6px;font-weight:bold;font-size:13px}
+.trustBar{background:white;display:flex;justify-content:space-around;padding:7px 3px;font-size:11px;font-weight:bold}
+.tauRow{display:flex;align-items:stretch;background:#ff9800}
+.tauSide{background:#ff0000;color:white;width:52px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;writing-mode:vertical-rl;letter-spacing:3px}
+.tauMid{flex:1;background:linear-gradient(135deg,#ff9800,#ff5722);color:white;text-align:center;padding:12px 5px}
+.tauMid img{width:130px;height:130px;border-radius:50%;border:4px solid white;object-fit:cover}
+.slider{position:relative;overflow:hidden;height:210px}
+.slide{position:absolute;inset:0;opacity:0;transition:1s;display:flex;flex-direction:column;justify-content:center;align-items:center;color:white;text-align:center;padding:15px}
+.slide.active{opacity:1}
+.slide h2{font-size:24px;text-shadow:0 2px 8px #000}
+.slide a{background:#fff;color:#000;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:9px;font-size:14px}
+.dots{text-align:center;padding:6px 0;background:#fff8e1}
+.dots span{width:9px;height:9px;background:#ccc;display:inline-block;border-radius:50%;margin:0 3px}
+.dots span.active{background:#ff9800}
+.catTitle{background:#1a1a1a;color:white;padding:10px 12px;margin:10px 10px 0;border-radius:10px;display:flex;justify-content:space-between;font-size:14px}
+.catTitle span{background:#ff0000;padding:2px 8px;border-radius:10px;font-size:11px}
+.catTitle.gold{background:linear-gradient(135deg,#b8860b,#ffd700);color:#1a1a1a}
+.catTitle.toy{background:linear-gradient(135deg,#7b1fa2,#e040fb);color:white}
+.catTitle.animal{background:linear-gradient(135deg,#2e7d32,#66bb6a);color:white}
+.catTitle.dino{background:linear-gradient(135deg,#ff5722,#ff9800,#ffcc00);color:#1a1a1a}
+.catTitle.moonstar{background:linear-gradient(135deg,#0b0b2a,#3a2a7a,#ff4081);color:white}
+.catTitle.insect{background:linear-gradient(135deg,#4a148c,#8e24aa);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #ddd;position:relative}
+.saleBadge{position:absolute;top:5px;left:5px;background:#ff0000;color:white;padding:2px 6px;border-radius:8px;font-size:10px;font-weight:bold;z-index:2}
+.card img{width:100%;height:110px;object-fit:cover}
+@media(min-width:800px){.card img{height:190px}}
+.card-body{padding:7px}
+.card-body h3{font-size:11px;height:30px;overflow:hidden;line-height:1.3}
+@media(min-width:800px){.card-body h3{font-size:14px;height:36px}}
+.price{color:green;font-weight:bold;font-size:13px}
+.old{color:#999;text-decoration:line-through;font-size:10px;margin-left:3px}
+.addBtn{display:block;background:#1a1a1a;color:white;text-align:center;padding:9px 2px;border:none;border-radius:8px;font-weight:bold;margin-top:6px;font-size:11px;cursor:pointer;width:100%}
+.order{display:block;background:#25D366;color:white;text-align:center;padding:8px 2px;text-decoration:none;border-radius:8px;font-weight:bold;margin-top:5px;font-size:11px}
+.show1000{background:linear-gradient(135deg,#ff0000,#ff9800);color:white;border:none;padding:14px;width:calc(100% - 20px);margin:10px;border-radius:15px;font-weight:bold;font-size:16px;cursor:pointer}
+.bigSection{background:#1a1a1a;color:white;margin:10px;border-radius:18px;padding:20px;text-align:center}
+.bigBtn{display:block;background:#25D366;color:white;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin:8px 0}
+.bigBtn2{background:#ff9800}
+.admin{background:white;margin:10px;border-radius:18px;padding:16px;box-shadow:0 4px 15px #ddd}
+.admin input{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.admin button{background:#1a1a1a;color:white;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold}
+footer{background:linear-gradient(135deg,#1a1a1a,#ff9800);color:white;text-align:center;padding:25px 12px}
+#cartDrawer{display:none;position:fixed;inset:0;background:#0008;z-index:200;justify-content:flex-end}
+.cartBox{background:white;width:360px;max-width:92vw;height:100%;padding:18px;overflow-y:auto}
+.cartItem{display:flex;gap:10px;background:#f9f9f9;padding:10px;border-radius:12px;margin-bottom:10px;align-items:center}
+.cartItem img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.qtyBtn{background:#eee;border:none;width:26px;height:26px;border-radius:50%;font-weight:bold;cursor:pointer}
+.removeBtn{background:#ff0000;color:white;border:none;padding:4px 9px;border-radius:8px;font-size:11px;cursor:pointer}
+.checkoutBtn{background:#25D366;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer}
+.clearBtn{background:#eee;border:none;padding:10px;width:100%;border-radius:10px;margin-top:8px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:100;justify-content:center;align-items:center}
+.modalBox{background:white;width:330px;padding:22px;border-radius:20px;text-align:center}
+.modalBox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+.modalBox button{width:100%;padding:12px;background:#ff9800;color:white;border:none;border-radius:10px;font-weight:bold}
+#chatBtn{position:fixed;bottom:18px;right:18px;background:#1a1a1a;color:white;width:55px;height:55px;border-radius:50%;font-size:26px;border:none;z-index:99}
+#chatBox{display:none;position:fixed;bottom:85px;right:12px;width:320px;max-width:92vw;background:white;border-radius:16px;box-shadow:0 5px 25px #999;overflow:hidden;z-index:100}
+#chatHead{background:#1a1a1a;color:white;padding:11px;display:flex;justify-content:space-between}
+#chatHead button{background:#ff0000;color:white;border:none;padding:4px 9px;border-radius:10px;font-size:11px}
+#chatMsgs{height:240px;overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:7px}
+.msg{padding:8px 10px;border-radius:12px;max-width:88%;font-size:13px}
+.me{background:#dcf8c6;align-self:flex-end}.bot{background:#eee;align-self:flex-start}
+#chatInput{display:flex;padding:7px;gap:5px}
+#chatInput input{flex:1;padding:9px;border:1px solid #ddd;border-radius:20px}
+#chatInput button{background:#ff9800;color:white;border:none;padding:9px 14px;border-radius:20px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:white;padding:11px 20px;border-radius:25px;font-size:14px;z-index:300;display:none}
+</style>
+</head>
+<body>
+<div class="moon">🌙</div><div class="star" style="top:80px;left:20px">⭐</div><div class="star" style="top:120px;left:45%">✨</div><div class="star" style="top:90px;left:70%">⭐</div>
+<div id="confetti"></div>
+<!-- TAU PHOTO - AUTOMATIC - tau.jpg -->
+<div id="entry"><div class="entryInner"><img src="tau.jpg" style="width:110px;height:110px;border-radius:50%;border:4px solid white;object-fit:cover"><p style="margin-top:10px">🎉🦖🔥🌙⭐ CELEBRATION SALE ⭐🌙🔥🦖🎉</p><h1>👳 TAU KI<br><span>DUKAN</span></h1><p>Chai Wale Tau • Chandpur, Punjab • Taya Ji Di Photo</p><div class="bigSale">🔥 70% OFF • DINOSAUR + AAG 🔥</div><p style="margin-top:10px">Website Kholte Hi Taya Ji Dikhenge! 🙏</p></div></div>
+<header><h1>👳 TAU KI <span>DUKAN</span></h1><div class="topBtns"><button onclick="openLogin()">🔐 Login</button><button onclick="celebrate()">🎉 Celebrate</button><button class="cartBtn" onclick="openCart()">🛒 Cart <span class="cartCount" id="cartCount">0</span></button></div></header>
+<marquee direction="right" scrollamount="8">🦖 DINOSAUR SALE 🔥 AAG DE GOLE 🌙 CHAND-TAARE ⭐ KABUTAR • CHITIYA • MAKKHI 🐦🐜🪰 TAU KI DUKAN 🎉 CODE: TAU70 🎉</marquee>
+<div class="saleStrip">🔥 AAG SALE • 🦖 DINOSAUR • 🌙 CHAND-TAARE • 📞 7717343648</div>
+<div class="trustBar"><span>✅ Quality</span><span>🚚 Free Delivery</span><span>💰 COD</span><span>↩️ Return</span></div>
+<div class="tauRow"><div class="tauSide">SALE •</div><div class="tauMid"><img src="tau.jpg"><h3>👳 Taya Ji Da Aashirwad 🙏</h3><p style="font-size:13px">Chai Wale Taya Ji • Chandpur, Punjab • 4.9 ⭐</p><p style="font-size:12px;margin-top:4px">☕ Chai Piyo, Shopping Karo! 🌙⭐</p></div><div class="tauSide">• SALE</div></div>
+<div class="slider">
+<div class="slide active" style="background:linear-gradient(135deg,#1a1a1a,#ff9800);background-image:url('tau.jpg');background-size:cover;background-blend-mode:multiply"><h2>🔥 TAU KI DUKAN 70% OFF</h2><p>Taya Ji Da Aashirwad!</p><a href="#menGrid">Shop Now →</a></div>
+<div class="slide" style="background:linear-gradient(135deg,#ff5722,#ff9800);background-image:url('https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=800');background-size:cover;background-blend-mode:multiply"><h2>🦖 DINOSAUR WORLD</h2><p>T-Rex • Triceratops - 50% OFF</p><a href="#dinoGrid">Dinosaur Dekho →</a></div>
+<div class="slide" style="background:linear-gradient(135deg,#0b0b2a,#3a2a7a);background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800');background-size:cover;background-blend-mode:multiply"><h2>🌙 CHAND-TAARE COLLECTION</h2><p>Kudiyan Di Favourite - Glow Wala!</p><a href="#moonGrid">Chand-Taare Dekho →</a></div>
+</div>
+<div class="dots"><span class="active" onclick="showSlide(0)"></span><span onclick="showSlide(1)"></span><span onclick="showSlide(2)"></span></div>
+<div class="catTitle">👨 MEN'S <span>60% OFF</span></div><div class="grid" id="menGrid"></div>
+<div class="catTitle">🧥 JACKET <span>70% OFF</span></div><div class="grid" id="jacketGrid"></div>
+<div class="catTitle">👩 LADIES <span>50% OFF</span></div><div class="grid" id="ladiesGrid"></div>
+<div class="catTitle">👶 KIDS <span>40% OFF</span></div><div class="grid" id="kidsGrid"></div>
+<div class="catTitle">👖 JEANS • SHOES <span>55% OFF</span></div><div class="grid" id="jeansGrid"></div>
+<div class="catTitle gold">💎 JEWELLERY <span style="background:#1a1a1a">60% OFF</span></div><div class="grid" id="jewelleryGrid"></div>
+<div class="catTitle toy">🧸 TOYS <span style="background:#fff;color:#7b1fa2">40% OFF</span></div><div class="grid" id="toysGrid"></div>
+<div class="catTitle animal">🐂 ANIMALS <span style="background:#fff;color:#2e7d32">FARM + PET</span></div><div class="grid" id="animalsGrid"></div>
+<div class="catTitle dino">🦖🦕 DINOSAUR ANIMALS <span style="background:#1a1a1a">50% OFF</span></div><div class="grid" id="dinoGrid"></div>
+<div class="catTitle moonstar">🌙⭐ CHAND-TAARE PRODUCTS <span style="background:#fff;color:#3a2a7a">GLOW WALA</span></div><div class="grid" id="moonGrid"></div>
+<div class="catTitle insect">🐦🐜🪰 KABUTAR • CHITIYA • KEEDE-MAKODE • MAKKHI • PRINT • CHHOTA SAAND <span style="background:#fff;color:#4a148c">NAVA</span></div><div class="grid" id="insectGrid"></div>
+<div class="catTitle">🔥 AAG DE GOLE SPECIAL <span>FIRE SALE</span></div><div style="background:linear-gradient(135deg,#ff0000,#ff9800);margin:10px;padding:20px;border-radius:15px;text-align:center;color:white"><h2>🔥🔥 AAG LAG GAYI SALE TE! 🔥🔥</h2><p>Har Product Te Aag Wala Discount!</p><p style="font-size:28px;margin:10px 0">🔥 🌙 ⭐ 🦖 🔥 🌙 ⭐ 🦖 🔥</p><a href="#menGrid" style="background:white;color:#000;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:bold">Shop Now →</a></div>
+<div class="catTitle">🔥 ALL 1000+ PRODUCTS <span>MEGA SALE</span></div>
+<div style="padding:8px"><input id="search" placeholder="Search - Dinosaur, Kabutar, Makkhi..." oninput="renderAll()" style="width:100%;padding:11px;border-radius:20px;border:1px solid #ddd"></div>
+<div class="grid" id="allGrid"></div>
+<button class="show1000" onclick="showAll1000()">👀 Show All 1000 Products</button>
+<div style="text-align:center;font-size:13px;color:#777;padding-bottom:10px" id="showMsg">40 dikh rahe ne, button dabbo te 1000 khul jange!</div>
+<div class="bigSection"><h2 style="color:#ffcc00">🎉 TAU CELEBRATION 🎉</h2><p>Taya Ji Di Dukan • Buy 2 Get 1 FREE</p><a class="bigBtn" target="_blank" href="https://wa.me/917717343648?text=Sat%20Sri%20Akal%20Tau!%20Mujhe%20Order%20Karna%20Hai">💬 WhatsApp - 7717343648</a><a class="bigBtn bigBtn2" href="tel:+917717343648">📞 Call Karo</a><button class="bigBtn" style="border:none;cursor:pointer" onclick="openCart()">🛒 Cart Dekho</button></div>
+<div class="admin" id="adminPanel"><h2>⚙️ Admin Panel</h2><input id="pName" placeholder="Product Naam"><input id="pPrice" type="number" placeholder="Price"><button onclick="addProduct()">+ Product Add Karo</button><p id="adminMsg" style="color:green"></p></div>
+<footer><h3>👳 TAU KI DUKAN - TAYA JI</h3><p>Clothes • Jewellery • Toys • Animals • Dinosaur • Chand-Taare • Kabutar • Makkhi</p><p>📍 Chandpur, Punjab • 📞 7717343648 • ☕ Taya Ji</p><p style="margin-top:10px;opacity:.7">© 2026 Tau Ki Dukan • Taya Ji Da Aashirwad 🙏</p></footer>
+<div id="cartDrawer"><div class="cartBox"><h2>🛒 Tuhada Cart <button style="float:right;background:#ff0000;color:white;border:none;padding:5px 10px;border-radius:10px" onclick="closeCart()">✖️</button></h2><div id="cartItems"></div><div id="cartTotal" style="font-weight:bold;font-size:18px;margin-top:12px"></div><button class="checkoutBtn" onclick="checkout()">✅ WhatsApp Te Order Karo</button><button class="clearBtn" onclick="clearCart()">🗑️ Cart Khali Karo</button><button class="clearBtn" onclick="closeCart()">← Shopping Jaari Rakho</button></div></div>
+<div class="toast" id="toast">✅ Cart ch Add Ho Gaya!</div>
+<div class="modal" id="loginModal"><div class="modalBox"><h2>🔐 Login</h2><input placeholder="Mobile Number"><input type="password" placeholder="Password"><button onclick="alert('Login Ho Gaya! 🙏');closeLogin()">Login Karo →</button><button style="background:#eee;color:#333;margin-top:8px" onclick="closeLogin()">❌ Band Karo</button></div></div>
+<button id="chatBtn" onclick="toggleChat()">💬</button>
+<div id="chatBox"><div id="chatHead"><span>🤖 Tau AI</span><button onclick="toggleChat()">✖️ Band Karo</button></div><div id="chatMsgs"><div class="msg bot">Sat Sri Akal! 🙏 Dinosaur, Chand-Taare, Kabutar - ki chahida?</div></div><div id="chatInput"><input id="chatText" placeholder="Type karo..."><button onclick="sendChat()">Send</button></div></div>
+<script>
+let cart=[];
+function celebrate(){let c=document.getElementById('confetti');let colors=['#ff0000','#ff9800','#ffcc00','#25D366','#42a5f5','#ff4081','#fff'];for(let i=0;i<120;i++){let d=document.createElement('div');d.className='piece';d.style.left=Math.random()*100+'vw';d.style.background=colors[Math.floor(Math.random()*colors.length)];d.style.animationDelay=(Math.random()*0.8)+'s';c.appendChild(d);setTimeout(()=>d.remove(),4000);}}
+setInterval(()=>{let f=document.createElement('div');f.className='fireball';f.style.left=Math.random()*100+'vw';document.body.appendChild(f);setTimeout(()=>f.remove(),4000);},1800);
+window.onload=()=>{celebrate();setTimeout(celebrate,600);};
+let cur=0;function showSlide(n){cur=n;document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===n));document.querySelectorAll('.dots span').forEach((d,i)=>d.classList.toggle('active',i===n));}
+setInterval(()=>{cur=(cur+1)%3;showSlide(cur)},3000);
+function addToCart(name,price,img){let f=cart.find(x=>x.name===name);if(f)f.qty++;else cart.push({name,price,img,qty:1});updateCart();showToast(name+" Cart ch Add! ✅");}
+function updateCart(){document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0);let div=document.getElementById('cartItems');if(cart.length===0){div.innerHTML='<p style="text-align:center;padding:20px;color:#888">Cart Khali Hai 😔</p>';document.getElementById('cartTotal').innerText='';return;}div.innerHTML=cart.map((it,idx)=><div class="cartItem"><img src="${it.img}"><div style="flex:1"><b>${it.name}</b><br><span style="color:green;font-weight:bold">₹${it.price}</span><br><button class="qtyBtn" onclick="changeQty(${idx},-1)">-</button> <b>${it.qty}</b> <button class="qtyBtn" onclick="changeQty(${idx},1)">+</button></div><button class="removeBtn" onclick="removeItem(${idx})">🗑️</button></div>).join('');let total=cart.reduce((a,b)=>a+b.price*b.qty,0);document.getElementById('cartTotal').innerText='Total: ₹'+total+' (FREE Delivery)';}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function clearCart(){cart=[];updateCart();}
+function openCart(){document.getElementById('cartDrawer').style.display='flex';updateCart();}
+function closeCart(){document.getElementById('cartDrawer').style.display='none';}
+function checkout(){if(cart.length===0){alert('Pehla Cart ch kuch pao!');return;}let msg='Sat Sri Akal Tau! 🙏 Order:%0A%0A'+cart.map(c=>• ${c.name} x ${c.qty} = ₹${c.price*c.qty}).join('%0A')+'%0A%0A Total: ₹'+cart.reduce((a,b)=>a+b.price*b.qty,0)+'%0A Delivery: Chandpur, Punjab';window.open('https://wa.me/917717343648?text='+msg,'_blank');}
+function showToast(t){let el=document.getElementById('toast');el.innerText=t;el.style.display='block';setTimeout(()=>el.style.display='none',2000);}
+function card(p,off){let safe=p.name.replace(/'/g,"").replace(/"/g,"");return <div class="card"><span class="saleBadge">${off}% OFF</span><img src="${p.img}" loading="lazy"><div class="card-body"><h3>${p.name}</h3><div><span class="price">₹${p.price}</span><span class="old">₹${p.old}</span></div><button class="addBtn" onclick="addToCart('${safe}',${p.price},'${p.img}')">🛒 Add To Cart</button><a class="order" target="_blank" href="https://wa.me/917717343648?text=Sat%20Sri%20Akal%20Tau!%20Mujhe%20${encodeURIComponent(p.name)}%20chahiye">📲 WhatsApp Order</a></div></div>;}
+let P=[
+ {n:"Black Cotton T-Shirt",p:399,o:799,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",cat:"men"},
+ {n:"White Formal Shirt",p:549,o:999,img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500",cat:"men"},
+ {n:"Maroon Royal Kurta",p:699,o:1199,img:"https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?w=500",cat:"men"},
+ {n:"Blue Denim Shirt",p:649,o:1099,img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500",cat:"men"},
+ {n:"Leather Biker Jacket",p:1499,o:2999,img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500",cat:"jacket"},
+ {n:"Winter Puffer Jacket",p:1299,o:2499,img:"https://images.unsplash.com/photo-1544923246-77307dd654cb?w=500",cat:"jacket"},
+ {n:"Oversized Hoodie Black",p:899,o:1499,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500",cat:"jacket"},
+ {n:"Denim Trucker Jacket",p:999,o:1899,img:"https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500",cat:"jacket"},
+ {n:"Pink Georgette Kurti",p:799,o:1499,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500",cat:"ladies"},
+ {n:"Floral Summer Top",p:499,o:899,img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500",cat:"ladies"},
+ {n:"Red Bridal Saree",p:1299,o:2599,img:"https://images.unsplash.com/photo-1610189844802-1b4c1c5a5e5a?w=500",cat:"ladies"},
+ {n:"Blue Anarkali Suit",p:999,o:1899,img:"https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500",cat:"ladies"},
+ {n:"Kids Dinosaur T-Shirt",p:299,o:599,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500",cat:"kids"},
+ {n:"Kids Pink Frock",p:499,o:999,img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500",cat:"kids"},
+ {n:"Kids Superhero Jacket",p:699,o:1299,img:"https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500",cat:"kids"},
+ {n:"Kids Denim Dungaree",p:599,o:1099,img:"https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=500",cat:"kids"},
+ {n:"Slim Fit Blue Jeans",p:799,o:1399,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=500",cat:"jeans"},
+ {n:"Black Formal Pant",p:749,o:1299,img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500",cat:"jeans"},
+ {n:"White Sneakers",p:999,o:1899,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",cat:"jeans"},
+ {n:"Grey Track Pant",p:649,o:1099,img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500",cat:"jeans"},
+ {n:"Gold Plated Necklace",p:1299,o:2999,img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500",cat:"jew"},
+ {n:"Diamond Solitaire Ring",p:999,o:2199,img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500",cat:"jew"},
+ {n:"Silver Jhumka Earrings",p:499,o:999,img:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=500",cat:"jew"},
+ {n:"Gold Bangles Set 4Pc",p:799,o:1599,img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500",cat:"jew"},
+ {n:"Remote Control Car",p:899,o:1799,img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500",cat:"toys"},
+ {n:"Teddy Bear Big Size",p:699,o:1299,img:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=500",cat:"toys"},
+ {n:"Lego Blocks 200Pc",p:799,o:1499,img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500",cat:"toys"},
+ {n:"Barbie Doll Set",p:599,o:1099,img:"https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500",cat:"toys"}
+];
+let animals=[
+ {n:"Saand - Desi Bull (Asli Farm)",p:45000,o:60000,img:"https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=500"},
+ {n:"Bhainsa - Murrah Buffalo (Asli)",p:85000,o:110000,img:"https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=500"},
+ {n:"Gaa - Desi Cow Doodh Wali (Asli)",p:55000,o:75000,img:"https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=500"},
+ {n:"Magarmach - Crocodile Model",p:4999,o:8999,img:"https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=500"},
+ {n:"Billi - Persian Cat (Pet)",p:15000,o:22000,img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500"},
+ {n:"Kutta - German Shepherd Puppy",p:25000,o:35000,img:"https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=500"},
+ {n:"Panchhi - Parrot / Tota (Pet)",p:5000,o:8000,img:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500"},
+ {n:"Baaz - Eagle Model Realistic",p:3999,o:6999,img:"https://images.unsplash.com/photo-1611689342806-0863700ce1e4?w=500"}
+];
+let dinos=[
+ {n:"🦖 T-Rex Dinosaur Bada Wala - Realistic",p:2999,o:5999,img:"https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=500"},
+ {n:"🦕 Triceratops Dinosaur - Kids Favourite",p:1999,o:3999,img:"https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=500"},
+ {n:"🦖 Dinosaur T-Shirt - Aag Wala Print",p:499,o:999,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+ {n:"🦕 Dinosaur Toy Set 6Pc",p:1499,o:2999,img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500"},
+ {n:"🔥 Aag Wala Hoodie - Fire Print",p:999,o:1999,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"},
+ {n:"🔥 Fire Shoes - Aag Design",p:1299,o:2599,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+ {n:"🦖 Dinosaur Cap - Bachya Layi",p:399,o:799,img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500"},
+ {n:"🦕 Dinosaur School Bag",p:899,o:1799,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"}
+];
+let moonstars=[
+ {n:"🌙 Chand Necklace - Kudiyan Favourite",p:799,o:1599,img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500"},
+ {n:"⭐ Taara Earrings - Glow Wala",p:499,o:999,img:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=500"},
+ {n:"🌙 Chand-Taara Top - Pink",p:599,o:1199,img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500"},
+ {n:"⭐ Star Hair Clip Set 6Pc",p:299,o:599,img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500"},
+ {n:"🌙 Moon Light Lamp - Room Layi",p:999,o:1999,img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"},
+ {n:"⭐ Star Ring - Silver",p:399,o:799,img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500"},
+ {n:"🌙 Chand-Taara Kurti - White",p:899,o:1799,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500"},
+ {n:"⭐ Glow Star T-Shirt - Night Glow",p:549,o:1099,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"}
+];
+// NAVE PRODUCTS - KABUTAR, CHITIYA, KEEDE, MAKKHI, PRINT, CHHOTA SAAND
+let insects=[
+ {n:"🐦 Kabutar - White Pigeon (Pet)",p:1500,o:3000,img:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500"},
+ {n:"🐦 Kabutar Print T-Shirt",p:399,o:799,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+ {n:"🐜 Chitiya - Ant Farm Kit (Bachya Layi)",p:999,o:1999,img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500"},
+ {n:"🐜 Chitiya Print Hoodie",p:899,o:1799,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"},
+ {n:"🐛 Keede-Makode Toy Set - Insects",p:699,o:1399,img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500"},
+ {n:"🪰 Makkhi - Fly Toy / Prank Toy",p:299,o:599,img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500"},
+ {n:"🖨️ Print Wala Kurta - Kabutar Print",p:699,o:1399,img:"https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?w=500"},
+ {n:"🐂 Chhota Saand - Baby Bull Toy / Model",p:1999,o:3999,img:"https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=500"},
+ {n:"🐦 Kabutar Cage - Bada Wala",p:2499,o:4999,img:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500"},
+ {n:"🐜 Keeda-Makoda Book - Bachya Layi",p:299,o:599,img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500"},
+ {n:"🪰 Makkhi Print Cap",p:349,o:699,img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500"},
+ {n:"🐂 Chhota Saand Print T-Shirt",p:449,o:899,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"}
+];
+let all=[...P, ...animals, ...dinos, ...moonstars, ...insects];
+function renderCat(id,cat,off){document.getElementById(id).innerHTML=P.filter(x=>x.cat===cat).map(x=>card({name:x.n,price:x.p,old:x.o,img:x.img},off)).join('');}
+renderCat('menGrid','men',60);renderCat('jacketGrid','jacket',70);renderCat('ladiesGrid','ladies',50);renderCat('kidsGrid','kids',40);renderCat('jeansGrid','jeans',55);renderCat('jewelleryGrid','jew',60);renderCat('toysGrid','toys',40);
+document.getElementById('animalsGrid').innerHTML=animals.map(a=>card({name:a.n,price:a.p,old:a.o,img:a.img},30)).join('');
+document.getElementById('dinoGrid').innerHTML=dinos.map(a=>card({name:a.n,price:a.p,old:a.o,img:a.img},50)).join('');
+document.getElementById('moonGrid').innerHTML=moonstars.map(a=>card({name:a.n,price:a.p,old:a.o,img:a.img},50)).join('');
+document.getElementById('insectGrid').innerHTML=insects.map(a=>card({name:a.n,price:a.p,old:a.o,img:a.img},40)).join('');
+for(let i=1;i<=1000;i++){let base=P[i%P.length];all.push({n:${["Premium","Royal","Classic","New","Special","Limited"][i%6]} ${base.n} - Model ${i},p:299+((i*61)%1800),o:0,img:base.img});all[all.length-1].o=all[all.length-1].p+400;}
+let showCount=40;
+function renderAll(){let q=document.getElementById('search').value.toLowerCase();let list=all.filter(p=>p.n.toLowerCase().includes(q));document.getElementById('allGrid').innerHTML=list.slice(0,showCount).map(p=>card({name:p.n,price:p.p,old:p.o,img:p.img},50)).join('');}
+function showAll1000(){showCount=1000;renderAll();document.getElementById('showMsg').innerText="🎉 1000 Products Khul Gaye!";celebrate();}
+renderAll();updateCart();
+function openLogin(){document.getElementById('loginModal').style.display='flex'}function closeLogin(){document.getElementById('loginModal').style.display='none'}
+function addProduct(){let n=document.getElementById('pName').value||"Nava Design";let pr=document.getElementById('pPrice').value||999;all.unshift({n:n,p:pr,o:parseInt(pr)+300,img:P[0].img});document.getElementById('adminMsg').innerText="✅ Product Add Ho Gaya!";renderAll();}
+function toggleChat(){let b=document.getElementById('chatBox');b.style.display=b.style.display==='block'?'none':'block'}
+function sendChat(){let inp=document.getElementById('chatText');let txt=inp.value.trim();if(!txt)return;let msgs=document.getElementById('chatMsgs');msgs.innerHTML+=<div class="msg me">${txt}</div>;inp.value='';let low=txt.toLowerCase();let reply="Badhia! 👍 Tau di dukan! WhatsApp karo - 7717343648";if(low.includes('kabutar'))reply="Kabutar ₹1500 wala hai! Kabutar Panel dekho!";else if(low.includes('makkhi')||low.includes('chitiya')||low.includes('keeda'))reply="Chitiya, Makkhi, Keede - sab Insect Panel ch ne!";else if(low.includes('dinosaur'))reply="Dinosaur ch T-Rex ₹2999 wala best hai!";else if(low.includes('chand')||low.includes('taara'))reply="Chand-Taare ch Necklace ₹799 wali kudiyan nu pasand hai!";msgs.innerHTML+=<div class="msg bot">${reply}</div>;msgs.scrollTop=msgs.scrollHeight;}
+</script>
+</body>
+</html>

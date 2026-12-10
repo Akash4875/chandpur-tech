@@ -14,7 +14,7 @@ pipeline {
         }
         stage('Build & Push') {
             steps {
-                sh 'docker build -t my-app .'
+                sh 'docker build --no-cache -t my-app .'
                 sh 'docker tag my-app:latest $ECR_REPO:latest'
                 sh 'docker push $ECR_REPO:latest'
             }

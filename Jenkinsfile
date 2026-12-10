@@ -1,27 +1,29 @@
 pipeline {
     agent any
+    environment {
+        AWS_REGION = 'ap-southeast-2'
+        ECR_REPO = '137267651631.dkr.ecr.ap-southeast-2.amazonaws.com/my-app'
+    }
     stages {
-        stage('Code Leya') {
+        stage('ECR Login') {
             steps {
-                checkout scm
-                echo 'GitHub to code aa gaya!'
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-creds']]) {
+                    sh 'aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin 137267651631.dkr.ecr.ap-southeast-2.amazonaws.com'
+                }
             }
         }
-        stage('Docker Build') {
+        stage('Build & Push') {
             steps {
-                sh 'docker build -t partners-website .'
+                sh 'docker build -t my-app .'
+                sh 'docker tag my-app:latest $ECR_REPO:latest'
+                sh 'docker push $ECR_REPO:latest'
             }
         }
-        stage('Purana Band') {
+        stage('Deploy to ECS') {
             steps {
-                sh 'docker stop partners-site || true'
-                sh 'docker rm partners-site || true'
-            }
-        }
-        stage('Nava Chalaya') {
-            steps {
-                sh 'docker run -d -p 80:80 --name partners-site partners-website'
-                sh 'curl http://localhost'
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-creds']]) {
+                    sh 'aws ecs update-service --cluster jenkins --service jenkins-task-service-d14ixd3s   --force-new-deployment --region ap-southeast-2'
+                }
             }
         }
     }
